@@ -1,0 +1,100 @@
+"<!DOCTYPE html>" +
+"<html><head><title>Invoice " + inv.invoiceNumber + "</title>" +
+"<style>" +
+"body{font-family:Roboto,Arial,sans-serif;font-size:12px;color:#111;margin:0;padding:20px;background-color:#f8f8f8;}" +
+"table{border-collapse:collapse;width:100%;font-size:11px;margin-top:20px;}" +
+"th, td{border:1px solid #f7f3f3ff;padding:4px;}" +
+"th{text-align:left;background:#f5f7ff;}" +
+"td{text-align:left;}" +
+"/* Header styling */" +
+".invoice-header{display:flex;gap:10px;align-items:center;border-bottom:2px solid #0059c8;padding-bottom:10px;}" +
+".invoice-header img{border-radius:10px;object-fit:cover;background-color:transparent;}" +
+".company-info{font-size:18px;font-weight:700;color:#0059c8;}" +
+".invoice-info{font-size:11px;color:#444;margin-top:4px;}" +
+"/* Customer info and table section */" +
+".customer-info{margin-top:20px;border-bottom:2px solid red;padding-bottom:10px;}" +
+".customer-info div{font-size:11px;color:#444;}" +
+"/* Table */" +
+"table{border-top:1px solid black;border-bottom:1px solid black;}" +
+"/* Footer Section */" +
+".footer-info{margin-top:16px;font-size:11px;border-top:1px solid black;padding-top:8px;}" +
+".footer-info strong{font-weight:600;}" +
+".terms{font-size:10px;color:#444;margin-top:8px;}" +
+".terms li{color:#c0392b;}" +
+"/* Background color for the invoice */" +
+"body{background-color:#f5f5f5;}" +
+"</style></head><body>" +
+"<div class='invoice-header'>" +
+"<div style='width:50px;height:50px;display:flex;align-items:center;justify-content:center;'>" +
+"<img src='" + NTlogo + "' width='40' height='40' alt='Logo' />" +
+"</div>" +
+"<div class='company-info'>" +
+"<div>N/G LOGISTICS LTD</div>" +
+"<div class='invoice-info'>Kano, Nigeria</div>" +
+"</div>" +
+"</div>" +
+"<div style='text-align:right;'>" +
+"<div style='font-weight:700;font-size:14px;'>PROVISIONAL INVOICE</div>" +
+"<div style='font-size:11px;margin-top:4px;'>Invoice No: " + inv.invoiceNumber + "</div>" +
+"<div style='font-size:11px;'>Invoice Date: " + (inv.invoiceDate || "") + "</div>" +
+"<div style='font-size:11px;'>Loading Date: " + (inv.loadingDate || "-") + "</div>" +
+"<div style='font-size:11px;'>Time of Arrival: " + (inv.arrivalTime || "-") + "</div>" +
+"</div>" +
+"<div class='customer-info'>" +
+"<div><strong>Bill To:</strong> " + (name || "-") + "<div>" +
+(customer && customer.email ? customer.email : "") + "<div>" +
+(customer && customer.phone ? customer.phone : "") + "</div>" +
+"</div>" +
+"<div style='text-align:right;'>" +
+"<strong>Container:</strong> " + (container ? container.number : "-") + "<br>" +
+"<span style='font-size:11px;'>" + (container && container.description ? container.description : "") + "</span>" +
+"</div>" +
+"</div>" +
+
+"<table>" +
+"<thead>" +
+"<tr>" +
+"<th>Customer Name</th>" +
+"<th>Description</th>" +
+"<th style='text-align:right;'>CBM</th>" +
+"<th style='text-align:right;'>CTNS</th>" +
+"<th style='text-align:right;'>Amount (₦)</th>" +
+"</tr>" +
+"</thead>" +
+"<tbody>" +
+"<tr>" +
+"<td>" + name + "</td>" +
+"<td>" + (description || "") + "</td>" +
+"<td style='text-align:right;'>" + cbm + "</td>" +
+"<td style='text-align:right;'>" + ctns + "</td>" +
+"<td style='text-align:right;'>₦" + formatMoney(amount) + "</td>" +
+"</tr>" +
+"</tbody>" +
+"</table>" +
+ 
+"<div style='margin-top:8px;font-size:11px;text-align:right;'>" +
+"<div><strong>Base Amount:</strong> ₦" + formatMoney(inv.baseAmount || 0) + "</div>" +
+"<div><strong>Handling Fee:</strong> ₦" + formatMoney(inv.handling || 0) + "</div>" +
+"<div><strong>Storage Fee:</strong> ₦" + formatMoney(inv.storage || 0) + "</div>" +
+"<div><strong>Packaging Fee:</strong> ₦" + formatMoney(inv.packaging || 0) + "</div>" +
+"<div style='margin-top:4px;font-size:12px;border-bottom:1px solid black;'><strong>Total:</strong> ₦" + formatMoney(total) + "</div>" +
+"</div>" +
+
+"<div class='footer-info'>" +
+"<strong>Account Details</strong><br>" +
+"Bank: Sample Bank Plc<br>" +
+"Account Name: N/G LOGISTICS LTD<br>" +
+"Account Number: 0000000000<br>" +
+"Currency: NGN (₦)" +
+"</div>" +
+
+"<div class='terms'>" +
+"<strong>Terms & Conditions</strong>" +
+"<ul>" +
+"<li>1. Payment is due upon collection of goods unless otherwise agreed.</li>" +
+"<li>2. All services are rendered subject to N/G LOGISTICS LTD standard terms and conditions.</li>" +
+"<li>3. Please use the invoice number as payment reference.</li>" +
+"<li>4. N/G LOGISTICS LTD is not liable for delays caused by customs or external agencies.</li>" +
+"</ul>" +
+"</div>" +
+"</body></html>";

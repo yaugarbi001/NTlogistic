@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>N/G LOGISTICS LTD - Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Roboto font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+body{
+ 
+}
+
+  </style>
+</head>
+<body>
+  
+<!-- LOGIN PAGE -->
+<div id="loginView" class="login-wrapper">
+  <div class="login-card">
+    <h1>N/G LOGISTICS LTD</h1>
+    <p>Admin login to manage customers, containers, and invoices.</p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="text" id="loginEmail" required>
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">
+        Login
+      </button>
+    </form>
+
+    <div class="login-footer-hint">
+      <!-- Login credentials as requested -->
+      <!-- username: yaugarbi@gmail.com -->
+      <!-- password: admin123 -->
+      Demo credentials: <code>yaugarbi@gmail.com</code> / <code>admin123</code>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appRoot" class="app-root">
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-box">
+          <img src="images/NTlogo.jpg" width="40" alt="" style="border-radius: 10px;">
+        </div>
+        <div>
+          <div class="sidebar-title">N/G LOGISTICS LTD</div>
+          <div class="sidebar-sub">Admin Panel</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Navigation</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button class="nav-link active" data-section="dashboard">
+            <span class="icon">📊</span>
+            <span>Dashboard</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-section="customers">
+            <span class="icon">👤</span>
+            <span>Customers</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-section="containers">
+            <span class="icon">🚢</span>
+            <span>Containers</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-section="invoices">
+            <span class="icon">🧾</span>
+            <span>Invoices</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        Logged in as <strong>Admin</strong> • N/G LOGISTICS LTD
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="hamburger" class="hamburger"><span></span></button>
+          <div class="topbar-title">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="chip">Admin</div>
+          <button id="logoutBtn" class="btn btn-ghost" id="cancelLogoutBtn" style="font-size:0.75rem;padding:0.3rem 0.7rem;">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="page-section active">
+          <div class="cards-row">
+            <div class="card">
+              <div class="card-label">Total Containers</div>
+              <div id="dashContainersCount" class="card-value">0</div>
+              <div class="card-sub">Containers tracked</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Total Customers</div>
+              <div id="dashCustomersCount" class="card-value">0</div>
+              <div class="card-sub">Customer records</div>
+            </div>
+            <div class="card">
+              <div class="card-label">Total Outstanding (₦)</div>
+              <div id="dashOutstanding" class="card-value">0.00</div>
+              <div class="card-sub">Across all containers</div>
+            </div>
+          </div>
+
+          <h2 class="section-title">Containers Overview</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+              <tr>
+                <th>Container NO.</th>
+                <th>Description</th>
+                <th>Picked</th>
+                <th>Arrived</th>
+                <th>Main Balance (₦)</th>
+                <th>Paid (₦)</th>
+                <th>Outstanding (₦)</th>
+              </tr>
+              </thead>
+              <tbody id="dashContainersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- CUSTOMERS SECTION -->
+        <section id="customers" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title">Customers</h2>
+            <div class="section-header-right">
+              <button id="addCustomerBtn" class="btn btn-secondary btn-sm">
+                + Add Customer
+              </button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Goods</th>
+                <th>Qty</th>
+                <th>CBM</th>
+                <th>Amount (₦)</th>
+                <th>Amount Paid (₦)</th>
+                <th>Outstanding (₦)</th>
+                <th>Pay Status</th>
+                <th>Container</th>
+                <th>Pickup Status</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="customersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- CONTAINERS SECTION -->
+        <section id="containers" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title">Containers</h2>
+            <div class="section-header-right">
+              <button id="addContainerBtn" class="btn btn-secondary btn-sm">
+                + Add Container
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+              <tr>
+                <th>Container NO.</th>
+                <th>Description</th>
+                <th>Picked Date</th>
+                <th>Arrived Date</th>
+                <th>Main Balance (₦)</th>
+                <th>Paid (₦)</th>
+                <th>Outstanding (₦)</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="containersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- INVOICES SECTION -->
+        <section id="invoices" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title">Invoices</h2>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+              <tr>
+                <th>Invoice NO</th>
+                <th>Customer</th>
+                <th>Container</th>
+                <th>Date</th>
+                <th>Total (₦)</th>
+                <th>Paid (₦)</th>
+                <th>Balance (₦)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="invoicesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- GENERAL MODAL OVERLAY -->
+<div id="modalOverlay" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Modal Title</h3>
+      <button id="modalCloseBtn" class="modal-close">&times;</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+  <span id="toastMsg"></span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
